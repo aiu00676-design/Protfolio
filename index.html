@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en" x-data="app()" :class="{'dark':dark}" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Sushant — Software & C++ Developer based in Nepal. Fast, reliable, and practical software solutions.">
+  <meta name="keywords" content="C++ developer, software developer, portfolio, Nepal, systems programming, Qt, Windows">
+  <meta name="author" content="Sushant">
+  <meta property="og:title" content="Sushant — Software &amp; C++ Developer">
+  <meta property="og:description"
+    content="Software developer based in Nepal focused on C++, performance, and practical digital solutions.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sushant.dev">
+  <title>Sushant — Software &amp; C++ Developer</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="liquid-ether.js"></script>
+  <script src="text-type.js"></script>
+  <script src="click-spark.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap"
+    rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { display: ['PT Sans', 'sans-serif'], body: ['DM Sans', 'sans-serif'] },
+          colors: { accent: '#18181b', 'accent-light': '#52525b' }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      font-family: 'DM Sans', sans-serif
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: 'PT Sans', sans-serif
+    }
+
+    body {
+      transition: background-color .3s, color .3s
+    }
+
+    /* noise overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: .35;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E")
+    }
+
+    /* scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #18181b;
+      border-radius: 99px
+    }
+
+    /* reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .6s cubic-bezier(.4, 0, .2, 1), transform .6s cubic-bezier(.4, 0, .2, 1)
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none
+    }
+
+    .d1 {
+      transition-delay: .08s
+    }
+
+    .d2 {
+      transition-delay: .16s
+    }
+
+    .d3 {
+      transition-delay: .24s
+    }
+
+    .d4 {
+      transition-delay: .32s
+    }
+
+    /* nav underline animation */
+    .nl {
+      position: relative
+    }
+
+    .nl::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: currentColor;
+      transition: width .22s cubic-bezier(.4, 0, .2, 1)
+    }
+
+    .nl:hover::after,
+    .nl.on::after {
+      width: 100%
+    }
+
+    .nl.on {
+      font-weight: 500
+    }
+
+    /* shimmer button */
+    .shimmer {
+      position: relative;
+      overflow: hidden
+    }
+
+    .shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: rgba(255, 255, 255, .18);
+      transform: skewX(-20deg);
+      transition: left .4s cubic-bezier(.4, 0, .2, 1)
+    }
+
+    .shimmer:hover::after {
+      left: 160%
+    }
+
+    /* photo frames */
+    .pf {
+      overflow: hidden;
+      background: #d4d4d8
+    }
+
+    .pf img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block
+    }
+
+    /* card hover */
+    .card-h {
+      transition: transform .28s cubic-bezier(.4, 0, .2, 1), border-color .18s
+    }
+
+    .card-h:hover {
+      transform: translateY(-4px)
+    }
+
+    /* skill tag */
+    .stag {
+      transition: border-color .18s
+    }
+
+    [x-cloak] {
+      display: none !important
+    }
+
+    /* Final monochrome style */
+    [class*="text-purple-"], [class*="text-pink-"], [class*="text-indigo-"] { color: #52525b !important; }
+    .dark [class*="text-purple-"], .dark [class*="text-pink-"], .dark [class*="text-indigo-"] { color: #d4d4d8 !important; }
+    [class*="bg-purple-"], [class*="bg-pink-"], [class*="bg-indigo-"] { background-color: #18181b !important; }
+    [class*="from-purple-"], [class*="from-pink-"], [class*="from-indigo-"] { --tw-gradient-from: #18181b var(--tw-gradient-from-position) !important; }
+    [class*="via-purple-"], [class*="via-pink-"], [class*="via-indigo-"] { --tw-gradient-via: #52525b var(--tw-gradient-via-position) !important; }
+    [class*="to-purple-"], [class*="to-pink-"], [class*="to-indigo-"] { --tw-gradient-to: #52525b var(--tw-gradient-to-position) !important; }
+    [class*="border-purple-"], [class*="border-pink-"], [class*="border-indigo-"] { border: 0 !important; }
+    [class*="ring-purple-"], [class*="ring-pink-"], [class*="ring-indigo-"] { --tw-ring-color: transparent !important; box-shadow: none !important; }
+    [class*="shadow-purple-"], [class*="shadow-pink-"], [class*="shadow-indigo-"] { box-shadow: none !important; }
+
+    #reviews { display: none !important; }
+    #work .pf, #work article img { display: none !important; }
+    #work .grid { gap: 1rem; }
+    #work article { border-radius: 0.75rem; }
+    #work article > div:last-child { padding: 1.25rem; }
+    #work article h3 { font-size: 1.125rem; margin-bottom: .5rem; }
+    #work article p { margin-bottom: 0; }
+
+    [class*="drop-shadow-[0_0_20px"] { filter: none !important; text-shadow: none !important; }
+    [class*="text-purple-"] { color: #E4E4E7 !important; }
+
+    #hero-typed-text,
+    .text-type {
+      display: block !important;
+      white-space: pre-line !important;
+      line-height: 1.05;
+    }
+
+    .text-type__prefix,
+    .text-type__highlight,
+    .text-type__cursor {
+      white-space: pre-line !important;
+    }
+
+    .text-type__prefix {
+      display: block !important;
+      width: 100% !important;
+      flex-basis: 100% !important;
+      margin-right: 0 !important;
+    }
+
+    #hero h1 {
+      height: 2.2em;
+      min-height: 2.2em;
+    }
+
+    @media (max-width: 767px) {
+      #hero h1 {
+        font-size: clamp(2.25rem, 10vw, 3.25rem);
+        line-height: 1.05;
+      }
+    }
+
+    .dark .text-type__highlight,
+    .dark .text-type__cursor {
+      color: #FFFFFF !important;
+    }
+
+    .profile-card {
+      --pc-x: 50%; --pc-y: 50%; --pc-rx: 0deg; --pc-ry: 0deg;
+      --pc-shift-x: 0px; --pc-shift-y: 0px; --pc-active: 0;
+      width: 340px; max-width: 100%; perspective: 1000px;
+      touch-action: pan-y; -webkit-tap-highlight-color: transparent;
+    }
+    .profile-card__body {
+      display: flex; flex-direction: column; gap: 8px; padding: 10px;
+      border-radius: 26px; background: rgba(24,24,27,.78);
+      border: 1px solid rgba(255,255,255,.09);
+      box-shadow: 0 24px 60px -28px rgba(0,0,0,.85);
+      backdrop-filter: blur(20px) saturate(1.2);
+      transform: rotateX(var(--pc-rx)) rotateY(var(--pc-ry));
+      transform-style: preserve-3d; transition: transform .12s linear;
+      will-change: transform;
+    }
+    .profile-card__tile {
+      position: relative; aspect-ratio: 4/5; overflow: hidden;
+      border-radius: 18px; background: #27272a; isolation: isolate;
+    }
+    .profile-card__photo {
+      position: absolute; inset: -10px; width: calc(100% + 20px); height: calc(100% + 20px);
+      object-fit: cover; object-position: center 56%;
+      transform: translate3d(var(--pc-shift-x), var(--pc-shift-y), 0) scale(1.02);
+      transition: transform .12s linear; pointer-events: none;
+    }
+    .profile-card__sheen,
+    .profile-card__holo,
+    .profile-card__scrim {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .profile-card__sheen {
+      background: radial-gradient(circle at var(--pc-x) var(--pc-y), rgba(255,255,255,.25), transparent 42%);
+      opacity: var(--pc-active); mix-blend-mode: screen;
+    }
+    .profile-card__holo {
+      background: linear-gradient(125deg, transparent 15%, rgba(255,255,255,.14) 42%, transparent 68%);
+      background-size: 220% 220%; background-position: var(--pc-x) var(--pc-y);
+      mix-blend-mode: screen; opacity: calc(.18 + var(--pc-active)*.42);
+    }
+    .profile-card__scrim {
+      background: linear-gradient(to top, rgba(0,0,0,.78), rgba(0,0,0,.18) 48%, transparent 72%);
+    }
+    .profile-card__info {
+      position: absolute; left: 20px; right: 20px; bottom: 18px; z-index: 2;
+      color: #fff;
+    }
+    .profile-card__info h3 { margin: 0; font-size: 22px; line-height: 1.15; font-weight: 700; }
+    .profile-card__info p { margin: 5px 0 0; font-size: 13px; color: rgba(255,255,255,.78); }
+    .profile-card__footer {
+      display: flex; align-items: center; gap: 10px; min-width: 0;
+      padding: 7px 8px 8px; color: #f4f4f5;
+    }
+    .profile-card__avatar {
+      width: 38px; height: 38px; flex: none; border-radius: 50%; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.12); background: #27272a;
+    }
+    .profile-card__avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .profile-card__meta { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 3px; }
+    .profile-card__handle { font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .profile-card__status { display: flex; align-items: center; gap: 6px; font-size: 11px; color: rgba(244,244,245,.62); }
+    .profile-card__status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #22c55e; }
+    .profile-card__contact {
+      display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px;
+      border: 1px solid rgba(255,255,255,.1); border-radius: 12px;
+      background: linear-gradient(180deg,#3f3f46,#27272a); color: #fff;
+      font-size: 12px; font-weight: 700; text-decoration: none; transition: .18s ease;
+    }
+    .profile-card__contact:hover { background: #52525b; transform: translateY(-1px); }
+    .profile-card__contact:active { transform: scale(.96); }
+    @media (max-width: 767px) {
+      .profile-card { width: min(320px, 88vw); }
+    }
+  </style>
+</head>
+
+<body class="bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased relative">
+
+  <!-- ═══ LIQUID ETHER BACKGROUND ═══ -->
+  <div id="liquid-ether-canvas"
+    class="fixed inset-0 pointer-events-none z-0 opacity-50 dark:opacity-70 transition-opacity"></div>
+
+  <!-- ═══ NAV ═══ -->
+  <header class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
+    :class="sc?'bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md shadow-sm shadow-black/5':''">
+    <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between" aria-label="Main navigation">
+
+      <a href="#hero" class="font-display font-extrabold text-2xl md:text-3xl tracking-tight relative z-10 hover:opacity-90 transition-opacity">
+        <span class="text-zinc-900 dark:text-white">Sush</span><span class="text-accent">ant</span>
+      </a>
+
+      <ul class="hidden md:flex items-center gap-8 text-sm" role="list">
+        <li><a href="#about"
+            class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
+            :class="s==='about'?'on !text-zinc-900 dark:!text-white':''">About</a></li>
+        <li><a href="#work"
+            class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
+            :class="s==='work'?'on !text-zinc-900 dark:!text-white':''">Work</a></li>
+        <li><a href="#services"
+            class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
+            :class="s==='services'?'on !text-zinc-900 dark:!text-white':''">Services</a></li>
+        <li><a href="#contact"
+            class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
+            :class="s==='contact'?'on !text-zinc-900 dark:!text-white':''">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <!-- dark toggle -->
+        <button @click="dark=!dark"
+          class="w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
+          :aria-label="dark?'Light mode':'Dark mode'">
+          <svg x-show="!dark" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+          <svg x-show="dark" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>
+        </button>
+        <!-- contact nav button -->
+        <a href="#contact"
+          class="hidden md:inline-flex items-center gap-2 shimmer bg-accent text-white text-sm font-medium px-5 py-2 rounded-full hover:bg-accent-light transition-colors">
+          Contact <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+        <!-- hamburger -->
+        <button @click="mm=!mm"
+          class="md:hidden w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800"
+          :aria-expanded="mm" aria-label="Toggle menu">
+          <svg x-show="!mm" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg x-show="mm" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- mobile menu -->
+    <div x-show="mm" x-cloak x-transition:enter="transition ease-out duration-200"
+      x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+      x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0"
+      x-transition:leave-end="opacity-0 -translate-y-2"
+      class="md:hidden bg-white dark:bg-zinc-950 border-t border-zinc-100 dark:border-zinc-900">
+      <ul class="flex flex-col px-6 py-5 gap-4 text-sm font-medium" role="list">
+        <li><a href="#about" @click="mm=false"
+            class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors">About</a></li>
+        <li><a href="#work" @click="mm=false"
+            class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors">Work</a></li>
+        <li><a href="#services" @click="mm=false"
+            class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors">Services</a></li>
+        <li><a href="#contact" @click="mm=false"
+            class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors">Contact</a></li>
+        <li class="pt-2 border-t border-zinc-100 dark:border-zinc-900">
+          <a href="#contact" @click="mm=false"
+            class="inline-flex shimmer bg-accent text-white font-medium text-sm px-5 py-2.5 rounded-full">Contact →</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ═══ HERO ═══ -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-16 overflow-hidden">
+
+      <div class="relative z-10 max-w-6xl mx-auto px-6 py-24 w-full">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+
+          <div>
+            <p
+              class="reveal text-xs font-semibold text-zinc-700 dark:text-zinc-300 tracking-widest uppercase mb-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-900">
+              <span class="relative flex w-2 h-2">
+                <span class="absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75 animate-ping"></span>
+                <span class="relative inline-flex rounded-full w-2 h-2 bg-green-500"></span>
+              </span>
+              Available for work
+            </p>
+            <h1
+              class="reveal d1 font-display font-bold text-5xl md:text-6xl lg:text-7xl leading-[1.05] tracking-tight text-zinc-900 dark:text-white mb-6 min-h-[1.2em]">
+              <span id="hero-typed-text"></span>
+            </h1>
+            <p
+              class="reveal d2 text-lg md:text-xl text-zinc-500 dark:text-zinc-400 font-light leading-relaxed max-w-md mb-10">
+              Developer based in Nepal specializing in <strong
+                class="font-medium text-zinc-700 dark:text-purple-200">C++ Development, Systems, Reverse Engineering
+                &amp; Software Solutions</strong>. Expert in Reverse Engineering. I build fast, reliable, and clean
+              software under the hood.
+            </p>
+            <div class="reveal d3 flex flex-wrap gap-4">
+              <a href="#work"
+                class="shimmer inline-flex items-center gap-2.5 bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200 text-white font-medium px-8 py-3.5 rounded-full shadow-sm transition-all text-sm group">
+                <span>View my work</span>
+                <svg class="w-4 h-4 transition-transform group-hover:translate-y-0.5" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+              <a href="#contact"
+                class="inline-flex items-center gap-2 bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-white font-medium px-8 py-3.5 rounded-full hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-all text-sm">
+                Get in touch
+              </a>
+              <a href="https://www.instagram.com/hot.iccream" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 text-white font-medium px-7 py-3.5 rounded-full shadow-sm transition-all text-sm group">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+                <span>Instagram</span>
+              </a>
+            </div>
+            <div class="reveal d4 grid grid-cols-3 gap-3 md:gap-4 mt-12 pt-8 border-t border-zinc-200 dark:border-zinc-800 max-w-lg">
+              <div class="p-4 transition-all">
+                <p class="font-display font-bold text-2xl md:text-3xl text-zinc-900 dark:text-white">15+</p>
+                <p class="text-xs text-zinc-400 dark:text-purple-200/70 mt-1 font-medium">Projects built</p>
+              </div>
+              <div class="p-4 transition-all">
+                <p class="font-display font-bold text-2xl md:text-3xl text-zinc-900 dark:text-white">2+ Years</p>
+                <p class="text-xs text-zinc-400 dark:text-purple-200/70 mt-1 font-medium">Experience</p>
+              </div>
+              <div class="p-4 transition-all">
+                <p class="font-display font-bold text-2xl md:text-3xl text-zinc-900 dark:text-white">100%</p>
+                <p class="text-xs text-zinc-400 dark:text-purple-200/70 mt-1 font-medium">Clean Code</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal d2 flex justify-center md:justify-end">
+            <div class="profile-card" id="profile-card">
+              <div class="profile-card__body">
+                <div class="profile-card__tile">
+                  <img class="profile-card__photo" src="sushant.jpg?v=20261207" alt="Sushant" draggable="false">
+                  <span class="profile-card__sheen"></span>
+                  <span class="profile-card__holo"></span>
+                  <span class="profile-card__scrim"></span>
+                  <div class="profile-card__info">
+                    <h3>Sushant</h3>
+                    <p>Full Stack & C++ Developer</p>
+                  </div>
+                </div>
+                <div class="profile-card__footer">
+                  <span class="profile-card__avatar"><img src="sushant.jpg?v=20261207" alt="" draggable="false"></span>
+                  <div class="profile-card__meta">
+                    <span class="profile-card__handle">@hot.iccream</span>
+                    <span class="profile-card__status">Available</span>
+                  </div>
+                  <a class="profile-card__contact" href="https://www.instagram.com/hot.iccream" target="_blank" rel="noopener noreferrer" aria-label="Contact Sushant">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                    Contact
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ ABOUT ═══ -->
+    <section id="about" class="py-24 bg-zinc-50 dark:bg-zinc-900/40">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="grid md:grid-cols-2 gap-16 items-start">
+
+          <div class="reveal order-2 md:order-1">
+            <div
+              class="pf w-full aspect-square max-w-sm mx-auto rounded-3xl overflow-hidden ring-1 ring-purple-500/30 shadow-xl">
+              <img src="sushant.jpg?v=20261207" alt="Sushant" class="object-cover object-top w-full h-full" loading="lazy">
+            </div>
+          </div>
+
+          <div class="order-1 md:order-2">
+            <p class="reveal text-xs font-medium text-accent tracking-widest uppercase mb-3">About me</p>
+            <h2
+              class="reveal d1 font-display font-bold text-4xl md:text-5xl text-zinc-900 dark:text-white leading-tight mb-6">
+              A bit about<br>who I am</h2>
+
+            <div class="space-y-4 mb-8">
+              <p class="reveal d2 text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                I'm Sushant, an <strong class="font-medium text-purple-600 dark:text-purple-300">18-year-old developer</strong> based in Nepal and an <strong
+                  class="font-medium text-purple-600 dark:text-purple-300">Expert in Reverse Engineering</strong>.
+                Currently a student at <strong class="font-medium text-purple-600 dark:text-purple-300">Gandaki
+                  University</strong> studying the <strong class="font-medium text-purple-600 dark:text-purple-300">BIT
+                  (Bachelor of Information Technology)</strong> course, I am still learning, building, and grinding
+                every single day to expand my capabilities.
+              </p>
+              <p class="reveal d3 text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                I enjoy working with C++, exploring how software works under the hood, solving technical problems, and
+                turning ideas into fast, reliable, and clean solutions. Alongside software engineering and reverse engineering, I also <strong class="font-medium text-purple-600 dark:text-purple-300">love doing trading</strong> and analyzing financial markets. When I'm not coding, I'm usually trading, experimenting with new ideas, or refining my development skills.
+              </p>
+            </div>
+
+            <div class="mb-8">
+              <h3 class="reveal d3 text-xs font-medium text-accent tracking-widest uppercase mb-2">Practice</h3>
+              <p class="reveal d3 text-zinc-500 dark:text-zinc-400 leading-relaxed text-sm">
+                My main focus is C++ development, with experience working with modern C++, STL, object-oriented
+                programming, memory management, debugging, multithreading, and native Windows development. I also work
+                with C, Python, JavaScript, HTML/CSS, Git, Qt, Visual Studio, Windows, and APIs, using each where it
+                makes sense for the project. I enjoy development that requires problem-solving, code analysis,
+                debugging, performance optimization, and understanding how systems work beneath the surface.
+              </p>
+            </div>
+
+            <div class="mb-8">
+              <h3 class="reveal d4 text-xs font-medium text-accent tracking-widest uppercase mb-2">Experience</h3>
+              <p class="reveal d4 text-zinc-500 dark:text-zinc-400 leading-relaxed text-sm">
+                Over the past 2+ years, I've worked independently on personal and client projects involving software
+                development, tools, interfaces, and developer-focused applications. My experience includes building
+                projects with C++, scripting, UI development, APIs, debugging, reverse engineering, and system-level
+                concepts. Along the way, I've focused on writing maintainable code, solving real technical problems, and
+                continuously learning through hands-on development.
+              </p>
+            </div>
+
+            <div class="reveal d4">
+              <p class="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-widest mb-3">Stack &amp;
+                tools</p>
+              <div class="flex flex-wrap gap-2" role="list" aria-label="Skills">
+                <span role="listitem"
+                  class="stag text-sm bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full hover:border-accent">C++
+                  / Modern C++</span>
+                <span role="listitem"
+                  class="stag text-sm bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full hover:border-accent">C</span>
+                <span role="listitem"
+                  class="stag text-sm bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full hover:border-accent">Python</span>
+                <span role="listitem"
+                  class="stag text-sm bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full hover:border-accent">JavaScript</span>
+                <span role="listitem"
+                  class="stag text-sm bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full hover:border-accent">HTML
+                  / CSS</span>
+                <span role="listitem"
+                  class="stag text-sm bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full hover:border-accent">Qt</span>
+                <span role="listitem"
+                  class="stag text-sm bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full hover:border-accent">Visual
+                  Studio</span>
+                <span role="listitem"
+                  class="stag text-sm bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full hover:border-accent">Windows
+                  APIs</span>
+                <span role="listitem"
+                  class="stag text-sm bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full hover:border-accent">Git</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ WORK ═══ -->
+    <section id="work" class="py-24">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
+          <div>
+            <p class="reveal text-xs font-medium text-accent tracking-widest uppercase mb-3">Portfolio &amp; Projects</p>
+            <h2 class="reveal d1 font-display font-bold text-4xl md:text-5xl text-zinc-900 dark:text-white">Selected Work</h2>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Project 1: Reverse Engineering -->
+          <article class="card-h reveal d1 group rounded-2xl overflow-hidden bg-zinc-100 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 hover:border-accent">
+            <div class="pf w-full h-52">
+              <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80" alt="Reverse Engineering Framework" loading="lazy">
+            </div>
+            <div class="p-6">
+              <div class="flex flex-wrap gap-2 mb-3">
+                <span class="text-xs bg-purple-500/10 dark:bg-purple-950/40 text-purple-400 dark:text-purple-300 border border-purple-500/30 px-3 py-1 rounded-full">Reverse Engineering</span>
+                <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">x64 Assembly</span>
+                <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">C++</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-zinc-900 dark:text-white mb-2">Binary Inspector &amp; Reverse Engine</h3>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-4">Advanced x86/x64 disassembly tool, memory structure inspector, DLL injection handler, and binary offset patcher built with C++.</p>
+            </div>
+          </article>
+
+          <!-- Project 2: Website Design -->
+          <article class="card-h reveal d2 group rounded-2xl overflow-hidden bg-zinc-100 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 hover:border-accent">
+            <div class="pf w-full h-52">
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80" alt="Modern Website Design" loading="lazy">
+            </div>
+            <div class="p-6">
+              <div class="flex flex-wrap gap-2 mb-3">
+                <span class="text-xs bg-purple-500/10 dark:bg-purple-950/40 text-purple-400 dark:text-purple-300 border border-purple-500/30 px-3 py-1 rounded-full">Website Design</span>
+                <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Tailwind CSS</span>
+                <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">JavaScript</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-zinc-900 dark:text-white mb-2">Aesthetic Dark Web Platform</h3>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-4">High-converting web experience with responsive interactions, clean monochrome design, and fast rendering.</p>
+            </div>
+          </article>
+
+          <!-- Project 3: Game Tools -->
+          <article class="card-h reveal d3 group rounded-2xl overflow-hidden bg-zinc-100 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 hover:border-accent">
+            <div class="pf w-full h-52">
+              <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&q=80" alt="Game Tools & Memory Modding" loading="lazy">
+            </div>
+            <div class="p-6">
+              <div class="flex flex-wrap gap-2 mb-3">
+                <span class="text-xs bg-purple-500/10 dark:bg-purple-950/40 text-purple-400 dark:text-purple-300 border border-purple-500/30 px-3 py-1 rounded-full">Game Tools</span>
+                <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Win32 API</span>
+                <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">C++</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-zinc-900 dark:text-white mb-2">Memory Engine &amp; Game Modding Tools</h3>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-4">Real-time memory address scanner, pattern searcher (AOB scan), internal overlay GUI, and process hook manager for desktop games.</p>
+            </div>
+          </article>
+
+          <!-- Project 4: Optimizer -->
+          <article class="card-h reveal d4 group rounded-2xl overflow-hidden bg-zinc-100 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 hover:border-accent">
+            <div class="pf w-full h-52">
+              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80" alt="System Optimizer" loading="lazy">
+            </div>
+            <div class="p-6">
+              <div class="flex flex-wrap gap-2 mb-3">
+                <span class="text-xs bg-purple-500/10 dark:bg-purple-950/40 text-purple-400 dark:text-purple-300 border border-purple-500/30 px-3 py-1 rounded-full">Optimizer</span>
+                <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Modern C++</span>
+                <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">STL</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-zinc-900 dark:text-white mb-2">System Memory &amp; CPU Optimizer</h3>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-4">Low-level Windows optimization utility that cleans RAM allocations, reduces system latency, and optimizes CPU thread scheduling for high workloads.</p>
+            </div>
+          </article>
+
+          <!-- Project 5: Auditing -->
+          <article class="card-h reveal d5 group rounded-2xl overflow-hidden bg-zinc-100 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 hover:border-accent">
+            <div class="pf w-full h-52">
+              <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&q=80" alt="Security & Auditing Engine" loading="lazy">
+            </div>
+            <div class="p-6">
+              <div class="flex flex-wrap gap-2 mb-3">
+                <span class="text-xs bg-purple-500/10 dark:bg-purple-950/40 text-purple-400 dark:text-purple-300 border border-purple-500/30 px-3 py-1 rounded-full">Code Auditing</span>
+                <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">Security Audit</span>
+                <span class="text-xs bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 px-3 py-1 rounded-full">C/C++</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-zinc-900 dark:text-white mb-2">Vulnerability &amp; Code Auditing Framework</h3>
+              <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-4">Automated code analysis engine for detecting memory leaks, buffer overflows, double frees, and unsafe API usage in C and C++ source bases.</p>
+            </div>
+          </article>
+
+          <!-- Project 6: Reverse Engineering Toolkit -->
+          <article class="card-h reveal d5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5">
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              <span class="text-[11px] bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 px-2.5 py-1 rounded-full">Reverse Engineering</span>
+              <span class="text-[11px] text-zinc-500 dark:text-zinc-400">Binary · Assembly</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white mb-2">Reverse Engineering Toolkit</h3>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Low-level binary analysis, disassembly, memory inspection, and debugging workflows.</p>
+          </article>
+
+          <!-- Project 7: VPS Setup & Deployment -->
+          <article class="card-h reveal d5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5">
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              <span class="text-[11px] bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 px-2.5 py-1 rounded-full">VPS Build</span>
+              <span class="text-[11px] text-zinc-500 dark:text-zinc-400">Linux · Server</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white mb-2">VPS Setup &amp; Deployment</h3>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">Secure VPS configuration, application deployment, networking, backups, and server maintenance.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SERVICES ═══ -->
+    <section id="services" class="py-24 bg-zinc-50 dark:bg-zinc-900/40">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="mb-14">
+          <p class="reveal text-xs font-medium text-accent tracking-widest uppercase mb-3">Specializations &amp;
+            Capabilities</p>
+          <h2 class="reveal d1 font-display font-bold text-4xl md:text-5xl text-zinc-900 dark:text-white">Services &amp;
+            Development</h2>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <article
+            class="reveal d1 card-h group bg-white dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800 hover:border-purple-500/50 transition-all shadow-sm">
+            <div
+              class="w-12 h-12 flex items-center justify-center bg-purple-500/10 dark:bg-purple-950/40 rounded-xl mb-5 group-hover:bg-accent/20 transition-colors">
+              <svg class="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white mb-2.5">Backend Development</h3>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">High-performance backend systems, REST
+              APIs, asynchronous server logic, database management, and scalable microservices engineered for low
+              latency.</p>
+          </article>
+
+          <article
+            class="reveal d2 card-h group bg-white dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800 hover:border-purple-500/50 transition-all shadow-sm">
+            <div
+              class="w-12 h-12 flex items-center justify-center bg-purple-500/10 dark:bg-purple-950/40 rounded-xl mb-5 group-hover:bg-accent/20 transition-colors">
+              <svg class="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white mb-2.5">Reverse Engineering</h3>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">Deep binary analysis, x86/x64
+              disassembly, memory structure debugging, API hooks, vulnerability auditing, and low-level software
+              analysis.</p>
+          </article>
+
+          <article
+            class="reveal d3 card-h group bg-white dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800 hover:border-purple-500/50 transition-all shadow-sm">
+            <div
+              class="w-12 h-12 flex items-center justify-center bg-purple-500/10 dark:bg-purple-950/40 rounded-xl mb-5 group-hover:bg-accent/20 transition-colors">
+              <svg class="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white mb-2.5">C++ Web &amp; Networking
+            </h3>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">High-speed web servers in C++ (Crow,
+              Pistache), WebSockets, TCP/UDP sockets, native network protocol handlers, and real-time data streaming.
+            </p>
+          </article>
+
+          <article
+            class="reveal d4 card-h group bg-white dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800 hover:border-purple-500/50 transition-all shadow-sm">
+            <div
+              class="w-12 h-12 flex items-center justify-center bg-purple-500/10 dark:bg-purple-950/40 rounded-xl mb-5 group-hover:bg-accent/20 transition-colors">
+              <svg class="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2h-2" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white mb-2.5">Systems Development</h3>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">Native Windows development (Win32 API),
+              Qt cross-platform GUIs, STL performance tuning, multithreading, and memory-managed desktop software.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TESTIMONIALS ═══ -->
+    <section id="reviews" class="py-24">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="mb-14">
+          <p class="reveal text-xs font-medium text-accent tracking-widest uppercase mb-3">Social proof</p>
+          <h2 class="reveal d1 font-display font-bold text-4xl md:text-5xl text-zinc-900 dark:text-white">What clients say</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+
+          <!-- Review 1: Harish Poudel -->
+          <blockquote class="reveal d1 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+            <div class="flex gap-0.5 mb-5" aria-label="5 stars">
+              <svg class="w-4 h-4 text-accent fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4 text-accent fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4 text-accent fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4 text-accent fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <p class="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed mb-6 italic">"Sushant is an exceptional C++ developer and reverse engineering expert. He engineered an ultra-fast reverse engineering framework and optimized our core backend pipeline, cutting memory usage by 40%. Outstanding technical skill!"</p>
+            <footer class="flex items-center gap-3">
+              <div class="pf w-10 h-10 rounded-full shrink-0"><img src="https://i.pravatar.cc/80?img=68" alt="Harish Poudel" loading="lazy"></div>
+              <div>
+                <p class="font-medium text-sm text-zinc-900 dark:text-white">Harish Poudel</p>
+                <p class="text-xs text-zinc-500">Tech Lead, TechCraft Nepal</p>
+              </div>
+            </footer>
+          </blockquote>
+
+          <!-- Review 2: Aarav Sharma -->
+          <blockquote class="reveal d2 bg-zinc-900 dark:bg-zinc-800 rounded-2xl p-7 border border-zinc-800">
+            <div class="flex gap-0.5 mb-5" aria-label="5 stars">
+              <svg class="w-4 h-4 text-accent fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4 text-accent fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4 text-accent fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4 text-accent fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <p class="text-zinc-400 text-sm leading-relaxed mb-6 italic">"Sushant's expertise in reverse engineering, binary auditing, and game tool development is unmatched. He delivered a rock-solid, production-grade security auditing suite for our team ahead of schedule."</p>
+            <footer class="flex items-center gap-3">
+              <div class="pf w-10 h-10 rounded-full shrink-0"><img src="https://i.pravatar.cc/80?img=12" alt="Aarav Sharma" loading="lazy"></div>
+              <div>
+                <p class="font-medium text-sm text-white">Aarav Sharma</p>
+                <p class="text-xs text-zinc-500">Engineering Lead, Peak Byte Solutions</p>
+              </div>
+            </footer>
+          </blockquote>
+
+          <!-- Review 3: Elena Rostova -->
+          <blockquote class="reveal d3 bg-zinc-50 dark:bg-zinc-900 rounded-2xl p-7 border border-zinc-100 dark:border-zinc-800">
+            <div class="flex gap-0.5 mb-5" aria-label="5 stars">
+              <svg class="w-4 h-4 text-accent fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4 text-accent fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4 text-accent fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <p class="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed mb-6 italic">"Working with Sushant is a fantastic experience. He built high-performance C++ web handling systems and system optimizer tools for our data streaming pipeline. 100% reliable and brilliant execution."</p>
+            <footer class="flex items-center gap-3">
+              <div class="pf w-10 h-10 rounded-full shrink-0"><img src="https://i.pravatar.cc/80?img=33" alt="Elena Rostova" loading="lazy"></div>
+              <div>
+                <p class="font-medium text-sm text-zinc-900 dark:text-white">Elena Rostova</p>
+                <p class="text-xs text-zinc-500">Head of Infrastructure, NexaStream</p>
+              </div>
+            </footer>
+          </blockquote>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CONTACT ═══ -->
+    <section id="contact" class="py-24">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="bg-zinc-900 dark:bg-zinc-800 rounded-3xl p-10 md:p-16 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-accent/20 rounded-full blur-3xl pointer-events-none"
+            aria-hidden="true"></div>
+          <div class="absolute bottom-0 left-0 w-40 h-40 bg-accent/10 rounded-full blur-2xl pointer-events-none"
+            aria-hidden="true"></div>
+
+          <div class="relative z-10 grid md:grid-cols-2 gap-12 items-start">
+
+            <div>
+              <p class="reveal text-xs font-medium text-accent tracking-widest uppercase mb-3">Get in touch</p>
+              <h2 class="reveal d1 font-display font-bold text-4xl md:text-5xl text-white leading-tight mb-5">Let's
+                work<br>together</h2>
+              <p class="reveal d2 text-zinc-400 leading-relaxed mb-8">I'm an 18-year-old software developer, C++ programmer, and BIT student at Gandaki University specializing in Reverse Engineering, System Architecture, Game Tools, and High-Performance Web Solutions. Whether you need custom software, auditing, or technical inquiries — let's talk.</p>
+
+              <div class="reveal d3 flex flex-col gap-4">
+                <a href="https://www.instagram.com/hot.iccream" rel="noopener noreferrer" target="_blank"
+                  class="group flex items-center gap-3 text-zinc-400 hover:text-white transition-colors">
+                  <span class="w-9 h-9 flex items-center justify-center bg-zinc-800 rounded-lg group-hover:bg-accent/20 transition-colors shrink-0">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 2.163c3.204  0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                  </span>
+                  <span class="text-sm">instagram.com/hot.iccream</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="reveal d2">
+              <form @submit.prevent="submitForm($event)" novalidate>
+                <div class="flex flex-col gap-4">
+                  <div x-show="formSent" x-cloak class="p-4 bg-purple-950/80 border border-purple-500/50 text-purple-200 text-sm rounded-xl flex items-center gap-3 backdrop-blur-md animate-fade-in">
+                    <svg class="w-5 h-5 text-purple-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    <span>Message Sent Successfully! Sushant will get back to you soon.</span>
+                  </div>
+                  <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="fname" class="block text-xs font-medium text-zinc-400 mb-1.5">Name <span
+                          aria-hidden="true">*</span></label>
+                      <input type="text" id="fname" name="name" placeholder="Jane Smith" required autocomplete="name"
+                        class="w-full bg-zinc-800 border border-zinc-700 text-white text-sm rounded-xl px-4 py-3 placeholder-zinc-600 focus:outline-none focus:border-accent transition-colors">
+                    </div>
+                    <div>
+                      <label for="femail" class="block text-xs font-medium text-zinc-400 mb-1.5">Email <span
+                          aria-hidden="true">*</span></label>
+                      <input type="email" id="femail" name="email" placeholder="jane@company.com" required
+                        autocomplete="email"
+                        class="w-full bg-zinc-800 border border-zinc-700 text-white text-sm rounded-xl px-4 py-3 placeholder-zinc-600 focus:outline-none focus:border-accent transition-colors">
+                    </div>
+                  </div>
+                  <div>
+                    <label for="fsubject" class="block text-xs font-medium text-zinc-400 mb-1.5">Subject</label>
+                    <input type="text" id="fsubject" name="subject" placeholder="Project inquiry"
+                      class="w-full bg-zinc-800 border border-zinc-700 text-white text-sm rounded-xl px-4 py-3 placeholder-zinc-600 focus:outline-none focus:border-accent transition-colors">
+                  </div>
+                  <div>
+                    <label for="fmessage" class="block text-xs font-medium text-zinc-400 mb-1.5">Message <span
+                        aria-hidden="true">*</span></label>
+                    <textarea id="fmessage" name="message" rows="4" placeholder="Tell me about your project..." required
+                      class="w-full bg-zinc-800 border border-zinc-700 text-white text-sm rounded-xl px-4 py-3 placeholder-zinc-600 focus:outline-none focus:border-accent transition-colors resize-none"></textarea>
+                  </div>
+                  <button type="submit" :disabled="formSending"
+                    class="shimmer w-full bg-accent text-white font-display font-bold text-sm py-3.5 rounded-xl hover:bg-accent-light transition-colors disabled:opacity-75 flex items-center justify-center gap-2">
+                    <span x-show="formSending" class="inline-flex items-center gap-2">
+                      <svg class="animate-spin w-4 h-4 text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                      Sending...
+                    </span>
+                    <span x-show="!formSending">Send message →</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-zinc-100 dark:border-zinc-900">
+    <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-zinc-400">© <span id="yr"></span> Developed By <span class="font-semibold text-zinc-200">Sushant</span> , All Rights Reserved |</p>
+      <p class="text-xs text-zinc-500">Built with
+        <a href="https://tailwindcss.com" rel="noopener noreferrer" target="_blank"
+          class="hover:text-accent transition-colors">Tailwind CSS</a>
+        &amp;
+        <a href="https://alpinejs.dev" rel="noopener noreferrer" target="_blank"
+          class="hover:text-accent transition-colors">Alpine.js</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    function app() {
+      return {
+        dark: false,
+        mm: false,
+        sc: false,
+        s: 'hero',
+
+        formSending: false,
+        formSent: false,
+
+        async submitForm(e) {
+          const form = e.target;
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          this.formSending = true;
+          this.formSent = false;
+
+          const name = form.querySelector('[name="name"]').value;
+          const email = form.querySelector('[name="email"]').value;
+          const subject = form.querySelector('[name="subject"]').value || 'Portfolio Contact Inquiry';
+          const message = form.querySelector('[name="message"]').value;
+
+          try {
+            await fetch('https://formsubmit.co/ajax/sushantxd597@gmail.com', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+              },
+              body: JSON.stringify({
+                name: name,
+                email: email,
+                subject: subject,
+                message: message,
+                _subject: `Portfolio Message from ${name}`
+              })
+            });
+          } catch (err) {
+            // Fallback to mailto link
+            window.location.href = `mailto:sushantxd597@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message)}`;
+          } finally {
+            this.formSending = false;
+            this.formSent = true;
+            form.reset();
+            setTimeout(() => { this.formSent = false; }, 7000);
+          }
+        },
+
+        init() {
+          // dark mode
+          this.dark = localStorage.getItem('theme') === 'dark' ||
+            (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          this.$watch('dark', v => localStorage.setItem('theme', v ? 'dark' : 'light'));
+
+          // scroll
+          window.addEventListener('scroll', () => {
+            this.sc = window.scrollY > 20;
+            this.updateSection();
+          }, { passive: true });
+
+          // reveal
+          const io = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+          }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+          document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+          // year
+          document.getElementById('yr').textContent = new Date().getFullYear();
+        },
+
+        updateSection() {
+          const atBottom = (window.innerHeight + window.scrollY) >= document.body.scrollHeight - 60;
+          if (atBottom) { this.s = 'contact'; return; }
+          const ids = ['contact', 'blog', 'reviews', 'services', 'work', 'about', 'hero'];
+          for (const id of ids) {
+            const el = document.getElementById(id);
+            if (el && window.scrollY >= el.offsetTop - 130) { this.s = id; return; }
+          }
+        }
+      }
+    }
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('liquid-ether-canvas');
+      if (container && window.initLiquidEther) {
+        window.initLiquidEther(container, {
+          colors: ['#111111', '#262626', '#525252', '#737373', '#A3A3A3', '#FFFFFF'],
+          mouseForce: 25,
+          cursorSize: 90,
+          isViscous: true,
+          viscous: 15,
+          iterationsViscous: 12,
+          iterationsPoisson: 12,
+          resolution: 0.35,
+          dt: 0.014,
+          BFECC: false,
+          isBounce: false,
+          autoDemo: false,
+          autoSpeed: 0,
+          autoIntensity: 0
+        });
+      }
+
+      const textElement = document.getElementById('hero-typed-text');
+      if (textElement && window.initTextType) {
+        window.initTextType(textElement, {
+          fixedPrefix: "Hi, I'm Sushant\n",
+          items: [
+            { highlight: "UI/UX Designer" },
+            { highlight: "Web Developer" },
+            { highlight: "Full Stack Developer" },
+            { highlight: "Cheat Developer" }
+          ],
+          typingSpeed: 70,
+          pauseDuration: 1800,
+          deletingSpeed: 35,
+          showCursor: true,
+          cursorCharacter: '|',
+          cursorBlinkDuration: 0.5,
+          highlightColors: ['#38BDF8', '#38BDF8']
+        });
+      }
+
+      if (window.initClickSpark) {
+        window.initClickSpark({
+          sparkColor: '#18181b',
+          sparkSize: 12,
+          sparkRadius: 25,
+          sparkCount: 10,
+          duration: 450,
+          easing: 'ease-out',
+          extraScale: 1.2
+        });
+      }
+    });
+  </script>
+
+  <style>
+    .text-type__highlight,
+    .text-type__cursor {
+      filter: none !important;
+      text-shadow: none !important;
+    }
+
+    .dark .text-type__highlight,
+    .dark .text-type__cursor {
+      color: #FFFFFF !important;
+    }
+
+    .profile-card {
+      --pc-x: 50%; --pc-y: 50%; --pc-rx: 0deg; --pc-ry: 0deg;
+      --pc-shift-x: 0px; --pc-shift-y: 0px; --pc-active: 0;
+      width: 340px; max-width: 100%; perspective: 1000px;
+      touch-action: pan-y; -webkit-tap-highlight-color: transparent;
+    }
+    .profile-card__body {
+      display: flex; flex-direction: column; gap: 8px; padding: 10px;
+      border-radius: 26px; background: rgba(24,24,27,.78);
+      border: 1px solid rgba(255,255,255,.09);
+      box-shadow: 0 24px 60px -28px rgba(0,0,0,.85);
+      backdrop-filter: blur(20px) saturate(1.2);
+      transform: rotateX(var(--pc-rx)) rotateY(var(--pc-ry));
+      transform-style: preserve-3d; transition: transform .12s linear;
+      will-change: transform;
+    }
+    .profile-card__tile {
+      position: relative; aspect-ratio: 4/5; overflow: hidden;
+      border-radius: 18px; background: #27272a; isolation: isolate;
+    }
+    .profile-card__photo {
+      position: absolute; inset: -10px; width: calc(100% + 20px); height: calc(100% + 20px);
+      object-fit: cover; object-position: center 56%;
+      transform: translate3d(var(--pc-shift-x), var(--pc-shift-y), 0) scale(1.02);
+      transition: transform .12s linear; pointer-events: none;
+    }
+    .profile-card__sheen,
+    .profile-card__holo,
+    .profile-card__scrim {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .profile-card__sheen {
+      background: radial-gradient(circle at var(--pc-x) var(--pc-y), rgba(255,255,255,.25), transparent 42%);
+      opacity: var(--pc-active); mix-blend-mode: screen;
+    }
